@@ -206,6 +206,25 @@ label {
   text-decoration: underline;
 }
 
+.auth-footer {
+  margin: 14px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.link-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #be185d;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .primary-button {
   margin-top: 8px;
   width: 100%;

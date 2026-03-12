@@ -26,7 +26,6 @@
           required
         />
       </div>
-
       <div class="form-group">
         <label for="password">Password</label>
         <input
@@ -54,6 +53,11 @@
       </button>
     </form>
 
+    <p class="auth-footer">
+      <span>Don’t have an account?</span>
+      <button type="button" class="link-button" (click)="goToRegister()">Register</button>
+    </p>
+
     <div class="divider">
       <span>Or continue with</span>
     </div>
@@ -72,5 +76,19 @@
     <p class="result error" *ngIf="errorMessage">
       {{ errorMessage }}
     </p>
+    <table *ngIf="hasValidated" class="users-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of newuserList">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
