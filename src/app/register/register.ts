@@ -34,7 +34,8 @@ export class RegisterComponent {
     const user: usersModel = {
       username: this.username,
       email: this.email,
-      password: this.password
+      password: this.password,
+      role: 'Student'
     };
 
     const result = this.userStore.addUser(user);

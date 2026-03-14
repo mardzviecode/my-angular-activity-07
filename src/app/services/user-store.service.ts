@@ -29,17 +29,21 @@ export class UserStoreService {
     const usernameTaken = users.some(
       (u) => u.username.trim().toLowerCase() === user.username.trim().toLowerCase()
     );
+    const emailTaken = users.some(
+      (u) => u.email.trim().toLowerCase() === user.email.trim().toLowerCase()
+    );
     if (usernameTaken) return { ok: false, error: 'Username already exists.' };
+    if (emailTaken) return { ok: false, error: 'Email already exists.' };
 
     users.push(user);
     this.write(users);
     return { ok: true };
   }
 
-  validate(username: string, password: string): boolean {
-    const u = username.trim().toLowerCase();
+  validate(email: string, password: string): boolean {
+    const e = email.trim().toLowerCase();
     return this.read().some(
-      (x) => x.username.trim().toLowerCase() === u && x.password === password
+      (x) => x.email.trim().toLowerCase() === e && x.password === password
     );
   }
 }
